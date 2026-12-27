@@ -1,40 +1,36 @@
-# Liberu Boilerplate — Laravel Rust
+# project-boilerplate-laravel-rust
 
-> Production-ready Laravel foundation for modular, single-tenant and multi-tenant applications.
+Liberu Boilerplate full-stack **Laravel Rust** (`laravel/rust` + `filamentphp/filament` Rust + Inertia 3 React) application template.
 
-Liberu Boilerplate is the deployable reference host for the Liberu Composer ecosystem. It combines independently released capability, presentation, and theme packages while keeping application bootstrapping, environment configuration, panel composition, and cross-package tests in one place.
+> **Status:** Base Laravel Rust + Filament + Inertia React boilerplate. Liberu foundation modules are specified as technical implementation guide issues in this repository and are intentionally not pre-implemented here.
 
-[Laravel Filament reference](https://github.com/liberusoftware/project-boilerplate-laravel-filament) · [Boilerplate reference](https://github.com/liberusoftware/project-boilerplate-laravel-filament) · [Liberu Software](https://liberusoftware.com)
+## Upstream Foundations
+- [laravel/rust](https://github.com/laravel/rust) — Official Laravel Rust application skeleton (`laravel-rust` crate, Axum/Tokio/SQLx, Inertia 3, Vite)
+- [filamentphp/filament (5.x/laravel-rust)](https://github.com/filamentphp/filament/tree/5.x/laravel-rust) — Official Filament for Laravel Rust (`filament/` crate + `ui/` `@filament-hq/ui` React/Inertia UI)
+- [Laravel Rust Standard](https://github.com/liberusoftware/documentation/blob/main/standards/LARAVEL-RUST.md)
+- [Laravel Rust Wayfinder](https://github.com/liberusoftware/documentation/blob/main/projects/wayfinders/laravel-rust.md)
+- [Laravel Rust Runbook](https://github.com/liberusoftware/documentation/blob/main/guides/presentation/LARAVEL-RUST.md)
 
-## Overview
+## Liberu Product & Technology Ecosystem
 
-This repository is the Rust implementation track for Liberu Boilerplate. It follows Liberu's Laravel-style modular application architecture while using a compiled Rust backend. The Rust application owns domain rules, persistence, authentication, tenancy, authorization, jobs, and web delivery.
+- **Documentation:** [liberusoftware/documentation](https://github.com/liberusoftware/documentation)
+- **Technology & Solution Map:** [TECHNOLOGIES.md](https://github.com/liberusoftware/documentation/blob/main/TECHNOLOGIES.md)
+- **Project Repositories by Presentation:** [projects/REPOSITORIES.md](https://github.com/liberusoftware/documentation/blob/main/projects/REPOSITORIES.md)
+- **Implementation Issues Matrix:** [projects/IMPLEMENTATION-ISSUES.md](https://github.com/liberusoftware/documentation/blob/main/projects/IMPLEMENTATION-ISSUES.md)
 
-The planned runtime is Rust stable with Tokio, Axum and Tower, SQLx or SeaORM, and the Inertia.js v3 server protocol. The existing Inertia React and Vue frontend specifications remain the presentation layer; this repository does not introduce a separate frontend architecture.
+### Boilerplate Host Repositories
+| Presentation | Repository |
+| --- | --- |
+| Laravel · API | [project-boilerplate-laravel-api](https://github.com/liberusoftware/project-boilerplate-laravel-api) |
+| Laravel · Filament (PHP) | [project-boilerplate-laravel-php-filament](https://github.com/liberusoftware/project-boilerplate-laravel-php-filament) |
+| Laravel · Inertia · React | [project-boilerplate-laravel-inertia-react](https://github.com/liberusoftware/project-boilerplate-laravel-inertia-react) |
+| Laravel · Inertia · Vue | [project-boilerplate-laravel-inertia-vue](https://github.com/liberusoftware/project-boilerplate-laravel-inertia-vue) |
+| Laravel · Rust (Filament + Inertia) | [project-boilerplate-laravel-rust](https://github.com/liberusoftware/project-boilerplate-laravel-rust) |
+| Laravel · Go (Filament + Inertia) | [project-boilerplate-laravel-go](https://github.com/liberusoftware/project-boilerplate-laravel-go) |
+| Next.js · React | [project-boilerplate-next-react](https://github.com/liberusoftware/project-boilerplate-next-react) |
+| Nuxt · Vue | [project-boilerplate-nuxt-vue](https://github.com/liberusoftware/project-boilerplate-nuxt-vue) |
+| React Native · Expo | [project-boilerplate-mobile-react](https://github.com/liberusoftware/project-boilerplate-mobile-react) |
+| Flutter · Mobile | [project-boilerplate-mobile-flutter](https://github.com/liberusoftware/project-boilerplate-mobile-flutter) |
+| Dart · Mobile | [project-boilerplate-dart-mobile](https://github.com/liberusoftware/project-boilerplate-dart-mobile) |
+| Dart · Desktop | [project-boilerplate-dart-desktop](https://github.com/liberusoftware/project-boilerplate-dart-desktop) |
 
-## Planned product scope
-
-The following capabilities summarize the Laravel Filament reference application and describe the intended scope for this implementation:
-
-- Jetstream authentication, profiles, sessions, two-factor authentication, passkeys, and social login
-- Filament admin and account panels assembled from optional presentation modules
-- Organisations, teams, roles, permissions, audit trails, settings, and feature flags
-- Messaging, notifications, localisation, search, files, webhooks, integrations, analytics, and import/export foundations
-- Queue, scheduler, Horizon, Pulse, Telescope, Octane, Reverb, backup, and observability support
-- Independently versioned modules installed into tracked `/modules` directories
-- Independently versioned themes installed into tracked `/themes` directories with inheritance and safe fallback
-- Architecture tests for manifests, dependency direction, package ownership, and presentation boundaries
-
-## Module architecture
-
-Product capabilities are intended to live in independent `module-*-laravel-rust` packages. The project repository composes those modules and owns host-specific configuration, application shell, migrations, and cross-module integration. Modules should depend on public contracts rather than on the host application.
-
-## Repository status
-
-This is a public project skeleton. The README records the product scope and intended runtime direction; application code, migrations, frontend assets, tests, and CI have not yet been added. The scope above is a plan, not a claim of implemented feature parity.
-
-## References
-
-- [Laravel Filament product reference](https://github.com/liberusoftware/project-boilerplate-laravel-filament)
-- [Liberu Boilerplate README](https://github.com/liberusoftware/project-boilerplate-laravel-filament/blob/main/README.md)
-- [Liberu documentation](https://github.com/liberusoftware/documentation)
